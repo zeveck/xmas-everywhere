@@ -5,6 +5,7 @@ import * as A from './audio.js';
 import * as AS from './assets.js';
 import * as ST from './stage.js';
 import * as UI from './ui.js';
+import * as Pad from './padplay.js';
 const { $, fmt, toast } = UI;
 
 const KEY = 'xmas-everywhere';
@@ -184,7 +185,7 @@ function legacyStartPic(pic) { const im = new Image(); im.src = pic; transition 
 let eyeFrame = 0; let acc = 0, lastFrame = performance.now(), saveT = 0, tickerT = 0, wrongT = 25;
 function econRunning() { return screen === 'game' && !card && !paused && !finale && !document.hidden && !window.gameReport?.isOpen() && G; }
 function loop(now) {
-  requestAnimationFrame(loop);
+  requestAnimationFrame(loop); Pad.tick(now);
   const dt = Math.min(0.25, (now - lastFrame) / 1000); lastFrame = now;
   if (screen === 'title') drawTitle();
   if (G && screen === 'game') {
@@ -293,9 +294,10 @@ function onStagePointer(e) {
   if (window.gameReport?.isOpen()) return;
   e.preventDefault(); if (!G || card || paused || finale) return;
   const [x, y] = ST.toStage(e.clientX, e.clientY); const S = G.S;
-  const lp = ST.luckyPos(S, G.act); if (lp && Math.hypot(x - lp[0], y - lp[1]) <= 36 / ST.cssScale() + 20) { if (R.catchLucky(S)) { A.sfx(['', 'star-caught', 'letter-appear', 'comet-appear', 'comet-appear'][G.act], { rate: G.act === 2 ? 1.3 : 1 }); A.rushLoop(true, { 1: 'rush-bells', 2: 'rush-paper', 3: 'rush-bells', 4: 'rush-choir' }[G.act]); toast(ACT_TEXT[G.act].rush + '!'); } return; }
+  const lp = ST.luckyPos(S, G.act); if (lp && Math.hypot(x - lp[0], y - lp[1]) <= 36 / ST.cssScale() + 20) { catchLucky(); return; }
   doTap(x, y, false);
 }
+function catchLucky() { if (R.catchLucky(G.S)) { A.sfx(['', 'star-caught', 'letter-appear', 'comet-appear', 'comet-appear'][G.act], { rate: G.act === 2 ? 1.3 : 1 }); A.rushLoop(true, { 1: 'rush-bells', 2: 'rush-paper', 3: 'rush-bells', 4: 'rush-choir' }[G.act]); toast(ACT_TEXT[G.act].rush + '!'); } }
 function wireInput() {
   $('#stageWrap').addEventListener('pointerdown', onStagePointer);
   addEventListener('keydown', (e) => {
@@ -336,6 +338,13 @@ function wireInput() {
   });
   addEventListener('pagehide', () => { if (G) { G.lastSeen = Date.now(); saveNow(); } });
 }
+// A controller: its buttons do what the keys and clicks above do (padplay.js says which).
+Pad.setup({
+  screen: () => screen, card: () => card, tab: () => UI.currentTab(),
+  tap: () => doTap(ST.W * 0.52, ST.H * 0.56, true),
+  lucky: () => { if (!G?.S.lucky || screen !== 'game' || card || paused || finale) return null; const p = ST.luckyPos(G.S, G.act); return { x: p[0] / ST.W * 100, y: p[1] / ST.H * 100 }; },
+  catchLucky, pause, cardBack: () => cardEsc(), mute: toggleMute, unlock: () => A.unlock(),
+});
 function toggleMute() { A.unlock(); A.setMuted(!A.isMuted()); setMuteIcons(); saveSettings(); }
 function applyAway(s) {
   const S = G.S; const r = R.away(S, s); if (!r) return; S.events = S.events.filter((e) => e.type !== 'done');
@@ -636,14 +645,18 @@ function renderPause(view) {
     col.append(range('Music', 'music'), range('Sound', 'sfx'), check('Mute', s.muted, (v) => { A.setMuted(v); setMuteIcons(); saveSettings(); }),
       check('Reduced motion', settings.reduced, (v) => { settings.reduced = v; document.body.classList.toggle('reduced', v); saveSettings(); }));
     if (G) col.append(document.createRange().createContextualFragment(`<p class="stats">This run: ${fmt(G.S.stats.taps)} taps, ${mins(G.playTime)} played, ${G.S.stats.lucky} lucky catch${G.S.stats.lucky === 1 ? '' : 'es'}.</p>`));
-    col.append(btn('Forget endings', () => { if (confirm('Forget every ending you have found?')) { found = {}; store.set(ENDINGS_KEY, found); toast('Endings forgotten.'); } }));
+    col.append(btn('Forget endings', () => { if (Pad.padOn()) renderPause('forget'); else if (confirm('Forget every ending you have found?')) forgetEndings(); }));
     const r = reportBtn(); if (r) col.append(r);
     col.append(btn('Credits', () => renderPause('credits')), btn('Back', () => renderPause('menu'), 'big')); }
+  // a controller can't press the browser's own question, so it gets this one
+  else if (view === 'forget') { box.innerHTML = '<h2>Forget every ending you have found?</h2>'; col.append(btn('Keep them', () => renderPause('settings'), 'big'), btn('Forget endings', () => { forgetEndings(); renderPause('settings'); })); }
   else { box.innerHTML = '<h2>Credits</h2>'; col.append(document.createRange().createContextualFragment(`<div class="credits"><p>Made by Rich Conlan.</p><p>From Xmas Clicker (2017) and Sean's elves. Built on Chief Toy Officer. Made with gamegen.</p><p>Fonts: Berkshire Swash, Nunito, Courier Prime and Caveat, all under the SIL Open Font License.</p></div>`), btn('Back', () => renderPause('settings'), 'big')); }
-  box.appendChild(col); setTimeout(() => box.querySelector('button')?.focus({ preventScroll: true }), 50);
+  box.appendChild(col); if (view === 'menu') box.insertAdjacentHTML('beforeend', PAD_NOTE); setTimeout(() => box.querySelector('button')?.focus({ preventScroll: true }), 50);
 }
+function forgetEndings() { found = {}; store.set(ENDINGS_KEY, found); toast('Endings forgotten.'); }
+const PAD_NOTE = `<p class="pad-note pad-only"><span><i class="pad-b" data-b="bottom"></i> <i class="pad-b" data-b="l1"></i> <i class="pad-b" data-b="r1"></i> <i class="pad-b" data-b="l2"></i> <i class="pad-b" data-b="r2"></i> work</span> <span><i class="pad-b" data-b="left"></i> buy or pick</span> <span>right stick: tabs</span> <span><i class="pad-b" data-b="top"></i> catch a lucky thing</span> <span><i class="pad-b" data-b="options"></i> pause</span> <span><i class="pad-b" data-b="create"></i> mute</span> <span class="pad-std" hidden>Controllers work best in Chrome or Edge.</span></p>`;
 function buildHowto() {
-  $('#howtoCards').innerHTML = [['act1/toy-01', 'Tap', 'Tap the stage (or Space) to work on the current job. Every tap also adds a share of your crew\'s work.'],
+  $('#howtoCards').innerHTML = [['act1/toy-01', 'Tap', 'Tap the stage (or <span class="keys-only">Space</span><i class="pad-b pad-only" data-b="bottom"></i>) to work on the current job. Every tap also adds a share of your crew\'s work.'],
     ['shared/icon-cookie', 'Cookies', 'Finished jobs earn cookies. Spend them on tools, helpers and upgrades.'], ['shared/icon-insight', 'NOEL\'s Insight', 'Once NOEL is plugged in it earns Insight. Spend it on NOEL\'s projects: strong, and a little odd.'],
     ['shared/icon-declare', 'Declare Victory', 'From Act 2 you can stop at any time. Some NOEL projects lock the button: build an override and hire enough hand-run helpers to free it.']]
     .map(([i, t, d]) => `<div class="howto-card"><img src="${AS.url(i)}" alt=""><b>${t}</b>${d}</div>`).join('');
@@ -668,7 +681,7 @@ window.__game = {
   state: () => { const S = G?.S; return S ? { screen: frameName(), slot, act: G.act, level: (G.act - 1) * 10 + S.rank, rank: S.rank, cookies: S.cookies, progress: S.prog, insight: S.insight, job: S.job,
     levelComplete: S.rank === 10 ? S.finalDone : false, gameWon: !!G.finished, phase: G.phase, locks: S.locks.map((l) => ({ ...l })), target: { B: S.B, T: S.T }, hold: S.holdT, gripIn: S.locks.length ? R.gripEvery(S) - S.gripT : null,
     carried: S.carried, handShare: R.handShare(S), freeHands: R.freeHands(S), overdrive: R.overdrive(S), legacy: S.legacyL, choices: S.choices, endingsFound: found, memory: AS.memory(), finale: finale?.step || null,
-    card: card?.type || null, paused, rush: S.rush, lucky: !!S.lucky, t: S.t, finished: G.finished, missing: AS.missing() } : { screen: frameName(), endingsFound: found, missing: AS.missing() }; },
+    card: card?.type || null, input: Pad.lastInput(), controller: Pad.pad.id || null, paused, rush: S.rush, lucky: !!S.lucky, t: S.t, finished: G.finished, missing: AS.missing() } : { screen: frameName(), input: Pad.lastInput(), controller: Pad.pad.id || null, endingsFound: found, missing: AS.missing() }; },
   frames: () => frameLog, levels: () => 40, audioState: () => A.audioState(),
   goToLevel: async (n) => { const a = typeof n === 'string' ? +n[1] : Math.ceil(n / 10), r = n - (a - 1) * 10; const res = await fetch(`snapshots/${typeof n === 'string' ? n : `a${a}-r${r}`}.json`); const S = await res.json(); S.events = [];
     if (slot == null) slot = saves.create() ?? 1; G = { v: 2, act: a, S, playTime: 0, seen: { ['tap' + a]: true, howtoDeclare: true }, finished: null, phase: 'play', lastSeen: Date.now(), legacy: {} };

@@ -27,6 +27,7 @@
 <link rel="preload" href="assets/shared/title-art.webp" as="image" media="(min-aspect-ratio: 10/11)">
 <link rel="preload" href="assets/shared/title-art-tall.webp" as="image" media="(max-aspect-ratio: 10/11)">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="gamepad.css">
 <script src="vendor/report.js"></script>
 <script src="saves.js"></script>
 </head>
@@ -48,6 +49,7 @@
       <p class="title-slot" id="titleSlot"></p>
     </div>
     <button class="corner-btn" id="titleMute" aria-label="Sound on or off"></button>
+    <p class="pad-any" id="padAny">or press any button on a controller</p>
     <nav class="title-links"><a href="https://synapticnoise.com" class="tl-left" title="More games at synapticnoise.com">synapticnoise.com</a><a href="https://github.com/zeveck/xmas-everywhere" class="tl-right" target="_blank" rel="noopener" title="Xmas Everywhere on GitHub: how it was made">GitHub</a></nav>
   </section>
 
@@ -65,7 +67,8 @@
     <div class="paper wide">
       <h2>How to play</h2>
       <div class="howto-cards" id="howtoCards"></div>
-      <ul class="controls-list" id="controlsList"></ul>
+      <ul class="controls-list keys-only" id="controlsList"></ul>
+      <ul class="controls-list howto-pad pad-only"><li><i class="pad-b" data-b="bottom"></i> <i class="pad-b" data-b="l1"></i> <i class="pad-b" data-b="r1"></i> <i class="pad-b" data-b="l2"></i> <i class="pad-b" data-b="r2"></i>: all work, so your hands can take turns</li><li>Left stick or <span class="nw">d-pad</span>: move through the jobs and the shop (<span class="nw">past the edge</span>: the next tab)</li><li><i class="pad-b" data-b="left"></i> buys or picks what's highlighted</li><li>Right stick, left or right: change tab</li><li><i class="pad-b" data-b="top"></i> catches a falling lucky thing: a Rush</li><li>Act 3: tap while the gold ring says "ready", for double</li><li>Up from the top of the shop: Declare Victory</li><li><i class="pad-b" data-b="options"></i> pause, <i class="pad-b" data-b="create"></i> mute</li><li>Menus and cards: <i class="pad-b" data-b="bottom"></i> picks, <i class="pad-b" data-b="right"></i> goes back</li><li class="pad-std" hidden>Controllers work best in Chrome or Edge</li></ul>
       <div class="row"><button id="howtoBack" class="big">Got it</button></div>
     </div>
   </section>
@@ -100,7 +103,7 @@
     </header>
     <aside id="shelf"></aside>
     <main id="center">
-      <div id="stageWrap"><canvas id="stage"></canvas><div id="banner" hidden></div><div id="tapHint" hidden><span class="hand"></span><span id="tapHintText">Tap the bench!</span></div><div id="ticker" class="ticker"><span id="tickerText"></span></div></div>
+      <div id="stageWrap"><canvas id="stage"></canvas><div id="banner" hidden></div><div id="tapHint" hidden><span class="hand"></span><i class="pad-b pad-only" data-b="bottom"></i><span id="tapHintText">Tap the bench!</span></div><div class="pad-lucky" id="padLucky" hidden><i class="pad-b" data-b="top"></i><span>Catch it!</span></div><div id="ticker" class="ticker"><span id="tickerText"></span></div></div>
       <div id="jobStrip"><div class="job-name" id="jobName">Wooden Tractor</div><div class="work-bar"><div class="work-fill" id="workFill"></div></div><div id="counter" class="counter"></div></div>
     </main>
     <aside id="shop">
@@ -138,6 +141,7 @@
     <div class="paper card" id="pauseBox" role="dialog" aria-modal="true" aria-label="Paused"></div>
   </div>
   <div id="toasts"></div>
+  <div class="pad-lost" id="padLost" role="status" hidden>Controller disconnected</div>
 </div>
 <script type="module" src="src/main.js"></script>
 <script type="module" src="vendor/gh-feedback.js"></script>

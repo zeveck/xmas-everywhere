@@ -44,6 +44,11 @@ the wheel to win it back. Six endings are waiting, one of them a secret.
 - **Act 3:** a tap inside the gold ring on the globe counts double.
 - **Choices:** keys 1 and 2, or the two big buttons.
 - **Pause:** Esc or P. **Mute:** M.
+- **On a controller:** plug in a PS5 controller (USB or Bluetooth) and press any button; Xbox and others
+  work too, with their own button names. It works best in Chrome or Edge. ✕, L1, R1, L2 and R2 all work,
+  so your hands can take turns. The stick or d-pad moves through the jobs and the shop, □ buys or picks, a
+  push of the right stick changes tab, △ catches a lucky thing, Options pauses and Create mutes. Up from
+  the top of the shop is Declare Victory. In menus and on cards, ✕ picks and ○ goes back.
 - On a phone, everything is a tap; it plays upright or sideways. You can install it from your
   browser's menu to play full screen, even offline.
 - Found a bug? Pause and pick "Report a bug", or press Ctrl+Shift+F (you'll need a GitHub account).

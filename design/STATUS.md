@@ -42,8 +42,11 @@ Act 4, Xmas Everywhere: find life in the
 
 - Change (asked in chat, 2026-11-26/28): `We should probably fix https://github.com/zeveck/xmas-clicker/issues/1 here too unless you object. Thoughts and best path?` then `It's not critical to match Xmas Clicker. which is the better play mechanic fix?` then `yes` (to: tools multiply the whole tap instead of adding a flat amount, every act; re-tune, replay all 40, whole-game run, publish).
 
+- `--gamepad` (in the owner's words: "Do --gamepad everywhere")
+
 ## Settings
 
+- Gamepad: yes
 - Feedback: on (from `--feedback`). Saves: 3 (from `--saves`). Both added to the design in round 2's refine.
 - Folder: `xmas-everywhere/` (from `--out`), next to `xmas-clicker/` (the Chief Toy Officer plan, reused for Act 1)
 - Platform: both. Target: web. 3D: no. Scope: large (from `--scope`): four acts, about 100 minutes of active play.
@@ -92,3 +95,7 @@ Why: a tap = tool + 15% of crew work/s, so the tool's share of a tap fell to 1�
 - [x] Snapshots rebuilt (verify-rules --snap; --carried with ignore). Replays round 1: 40/40 PASS (.gamegen/elves/round1). Fresh review: 3 findings, all fixed. Round 2 on final code: 40/40 PASS. Whole-game run (title to the end, real input, 10 taps/s): won in 51:44 (was 58:28). Carried-lock ignorer: Act 4 act-win, no Switch NOEL Off (as designed). Six-size sweep clean after stacking the phone rate figures (rank bar numbers grew)
 - [x] Published 2026-11-28 (deploy OK); live check desktop 1280×800 and iPhone 15 (tool rows, Act 1 rank 4 and Act 4 rank 8), no errors, scanner clean. Design page on the plans site has no per-tap numbers: unchanged.
 
+## Change: controllers (2026-12-11)
+
+- [x] game/src/gamepad.js (reading one, its button names and shapes: Tip Tap Toys' file, unchanged), game/src/padplay.js (what the buttons do), game/gamepad.css; the scheme is in GAME_DESIGN.md "Controls". Checked with a pretend controller (PS5, Xbox and Nintendo names) at 1280, 800, 390, 360, 844 and 667: title to endings, every menu and setting, all four acts, choices, locks, Declare, act-win, unplugging; Act 1 ranks 1–3 played from New Xmas on it. Without one, every screen compared is as it was but for the title's new line; levels 4, 14, 24 and 34 replayed with the mouse (PASS).
+- [x] Published 2026-12-11.

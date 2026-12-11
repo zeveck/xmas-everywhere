@@ -134,6 +134,27 @@ Chief Toy Officer's controls, plus the rows marked new:
 | Mute | M, or the speaker button | The speaker button |
 | **Report a bug (new)** | Ctrl+Shift+F from anywhere (Ctrl on a Mac too), or "Report a bug" in the pause menu or settings | "Report a bug" in the pause menu or settings |
 
+**Controllers** (PS5 names first; each controller shows its own). The same buttons do the same jobs as in
+Tip Tap Toys, its sister game; the rows marked † are this game's own:
+
+| Action | Controller |
+|---|---|
+| Tap (hammer, stamp, ring, ping) | ✕ (bottom), L1, R1, L2 or R2: one tap per press of each, so the hands can take turns. † In Act 3 they hit the Cheer Spot while it rests, as Space and Enter do |
+| Move the highlight through the jobs and the shop | Left stick or d-pad |
+| Buy or pick what's highlighted | □ (left) |
+| † Change the shop's tab | Left or right past the shop's edge (on phones too, and it goes round), or a push of the right stick left or right |
+| † Declare Victory, or see the locks | Up from the top of the shop to the button, then □. The question that follows starts on "Not yet" |
+| Catch the lucky thing | △ (top), any time it's up ("△ Catch it!" follows it) |
+| Close a card | ○, or ✕ after 0.6 s without tapping, so tapping never closes one (after the 1 s guard) |
+| † Choose on a card (Grant or Shape, Listen or Translate, an act's end) | Stick or d-pad, then ✕ (the same 0.6 s); ○ doesn't skip the choice |
+| Menus | Stick or d-pad moves (left and right turn a volume up or down), ✕ picks, ○ goes back; the right stick scrolls |
+| Pause and settings | Options |
+| Mute | Create |
+
+At work the highlight is always up and ✕ never buys, so tapping and shopping never get in each other's way.
+A stick held when a card or menu opens moves nothing there until it's let go. Unplugging the controller pauses
+the game.
+
 The game uses no Ctrl or Shift combinations, so the report shortcut keeps its F; the How to play
 controls list shows "Ctrl+Shift+F: report a bug".
 
