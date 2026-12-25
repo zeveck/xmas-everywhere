@@ -31,6 +31,6 @@ body:not(.pad-on) .pad-only, .pad-on .keys-only { display: none !important; }
 .howto-pad .pad-b svg { width: 1.35em; height: 1.35em; }
 
 .pad-any { position: absolute; left: 0; right: 0; bottom: calc(14px + var(--sab)); margin: 0 auto; width: max-content; pointer-events: none; font-weight: 800; font-size: 13px; color: #fff3dccc; padding: 6px 10px; border-radius: 10px; background: #140c0873; }
-@media not all and (hover: hover) and (pointer: fine) { .pad-any { display: none; } }
+@media not all and (hover: hover) and (pointer: fine) { html:not(.pc) .pad-any { display: none; } }
 
 .pad-lost { position: fixed; left: 50%; top: calc(14px + var(--sat)); transform: translateX(-50%); z-index: 50; background: #9e2a2b; color: #fff8ec; border: 3px solid #3a2415; border-radius: 14px; padding: 7px 18px; font-weight: 900; box-shadow: 0 4px 0 #0007; white-space: nowrap; }
