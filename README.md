@@ -51,7 +51,7 @@ the wheel to win it back. Six endings are waiting, one of them a secret.
   the top of the shop is Declare Victory. In menus and on cards, ✕ picks and ○ goes back.
 - On a phone, everything is a tap; it plays upright or sideways. You can install it from your
   browser's menu to play full screen, even offline.
-- Found a bug? Pause and pick "Report a bug", or press Ctrl+Shift+F (you'll need a GitHub account).
+- Found a bug? Pause and pick "Report a bug", press Ctrl+Shift+F, or hold Create on a controller for a second.
 
 There's no way to lose. The game saves itself in one of three slots (Load, from the title), along
 with every ending you find. The Endings screen also shows "This run": your time, the locks you took and

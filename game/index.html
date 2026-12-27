@@ -197,7 +197,7 @@
       <h2>How to play</h2>
       <div class="howto-cards" id="howtoCards"></div>
       <ul class="controls-list keys-only" id="controlsList"></ul>
-      <ul class="controls-list howto-pad pad-only"><li><i class="pad-b" data-b="bottom"></i> <i class="pad-b" data-b="l1"></i> <i class="pad-b" data-b="r1"></i> <i class="pad-b" data-b="l2"></i> <i class="pad-b" data-b="r2"></i>: all work, so your hands can take turns</li><li>Left stick or <span class="nw">d-pad</span>: move through the jobs and the shop (<span class="nw">past the edge</span>: the next tab)</li><li><i class="pad-b" data-b="left"></i> buys or picks what's highlighted</li><li>Right stick, left or right: change tab</li><li><i class="pad-b" data-b="top"></i> catches a falling lucky thing: a Rush</li><li>Act 3: tap while the gold ring says "ready", for double</li><li>Up from the top of the shop: Declare Victory</li><li><i class="pad-b" data-b="options"></i> pause, <i class="pad-b" data-b="create"></i> mute</li><li>Menus and cards: <i class="pad-b" data-b="bottom"></i> picks, <i class="pad-b" data-b="right"></i> goes back</li><li class="pad-std" hidden>Controllers work best in Chrome or Edge</li></ul>
+      <ul class="controls-list howto-pad pad-only"><li><i class="pad-b" data-b="bottom"></i> <i class="pad-b" data-b="l1"></i> <i class="pad-b" data-b="r1"></i> <i class="pad-b" data-b="l2"></i> <i class="pad-b" data-b="r2"></i>: all work, so your hands can take turns</li><li>Left stick or <span class="nw">d-pad</span>: move through the jobs and the shop (<span class="nw">past the edge</span>: the next tab)</li><li><i class="pad-b" data-b="left"></i> buys or picks what's highlighted</li><li>Right stick, left or right: change tab</li><li><i class="pad-b" data-b="top"></i> catches a falling lucky thing: a Rush</li><li>Act 3: tap while the gold ring says "ready", for double</li><li>Up from the top of the shop: Declare Victory</li><li><i class="pad-b" data-b="options"></i> pause, <i class="pad-b" data-b="create"></i> mute</li><li>Hold <i class="pad-b" data-b="create"></i>: report a bug</li><li>Menus and cards: <i class="pad-b" data-b="bottom"></i> picks, <i class="pad-b" data-b="right"></i> goes back</li><li class="pad-std" hidden>Controllers work best in Chrome or Edge</li></ul>
       <div class="row"><button id="howtoBack" class="big">Got it</button></div>
     </div>
   </section>
@@ -274,6 +274,8 @@
 </div>
 <script type="module" src="src/main.js"></script>
 <script type="module" src="vendor/gh-feedback.js" data-optional></script>
-<gh-feedback id="report" trigger="none" repo="zeveck/xmas-everywhere" template="bug.yml" heading="Report a bug" types="bug,feature" theme="dark" color="#e0a030"></gh-feedback>
+<gh-feedback id="report" trigger="none" repo="zeveck/xmas-everywhere" template="bug.yml" voice gamepad
+  endpoint="https://gamegen-feedback.royal-firefly-5112.workers.dev/feedback" send-screenshot labels="player-report"
+  heading="Report a bug" types="bug,feature" theme="dark" color="#e0a030"></gh-feedback>
 </body>
 </html>
